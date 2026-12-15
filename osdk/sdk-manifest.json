@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaisya-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKaisya",
+  "ontologySha256": "5f882a55cf5253254cc76784d0502f3837178375b2d7bac5d796ccd2be3c892e",
+  "ontologyMetadataSha256": "33ca2371948d89309eca5276bbf21a157e3317a1e294feef7e4c9494f01da694",
+  "sdkTreeSha256": "b0f8aaf780bb4b209fb0848a174e370466200b0483c6e7a70ae48863f5458d07",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "61999c8290da5008f25900afb9b09942ec1893c3e335e6811a1528ac5d37d96d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "563be2725bdc644dd232e9f0ad442b51931e9c4a9287c45407882f880c11c68c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "166d8746b3fa9ba1fe429fcd6d470188d95d26e1c8811da2501ec8a9c96b4a72"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateEmployee.ts",
+      "sha256": "89b48e4ba94fc19fb96e9e255f2014b02d60946dcd21c5592e929788e622503f"
+    },
+    {
+      "path": "sdk/ontology/actions/fileCompanyDocument.ts",
+      "sha256": "1d362cac1f241f26fa9a45f2b43d47f076eeea0919ae82731c335bd8be43b16f"
+    },
+    {
+      "path": "sdk/ontology/actions/punchAttendance.ts",
+      "sha256": "8fb8e70745043d0ff365c335ffb5e27b59a797f22032146e9d7f0759b31db172"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAccountingEntry.ts",
+      "sha256": "d6418b63d37034fe9ddd8c4e648893b88e521ac7dec6674cabfc8043473faa5c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPasskeyOwner.ts",
+      "sha256": "74d4d08ebbbff49eec5d77db21ad6818802a57fa0602adf755c7c0f45d5bd409"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c9f7964f389186472959a96352191e07f405ab98c15cf67a5c3231f7013a7c67"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3fec2ac2faea18846463986ebb55e2b657b44364ebd96c36a75c6a4375bb39a1"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaAccountingEntry.ts",
+      "sha256": "e2dd96856a2159f71fcfc00f5d204e21404105969042312669c091646bec56fb"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaAttendanceRecord.ts",
+      "sha256": "84c2a4bf2ad6bb0cda97b786e042d1aa40b68a19e40e7e05fc934a757de18d31"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaCompanyRecord.ts",
+      "sha256": "ca0c182e6cfbea2fe92afedbba9c46b738c0de935f003e28f051b2d8346e9ae5"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaDocumentRecord.ts",
+      "sha256": "d81246436d09f2e0e057221fda0246ea08707263537e6b507518a54367777eeb"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaEmployee.ts",
+      "sha256": "c200fc81716e1785a3b34f787a9ebe265ce59a6dace2b0a53af57515cd723541"
+    },
+    {
+      "path": "sdk/ontology/objects/KaisyaPasskeySession.ts",
+      "sha256": "b64dd9440e95b438f6528019df6a59b9bd3ccaa0f829bde7be6a65ca7d22d254"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
