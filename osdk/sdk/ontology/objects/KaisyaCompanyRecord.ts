@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KaisyaAccountingEntry } from './KaisyaAccountingEntry.js';
 import type { KaisyaEmployee } from './KaisyaEmployee.js';
+import type { KaisyaAccountingEntry } from './KaisyaAccountingEntry.js';
 import type { KaisyaDocumentRecord } from './KaisyaDocumentRecord.js';
 import type { KaisyaPasskeySession } from './KaisyaPasskeySession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,25 +22,43 @@ import type {
 
 export namespace KaisyaCompanyRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'companyName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'foundingDate'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'registrationNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'versionNumber';
+    | 'validationDigest';
 
   export interface Links {
     readonly accountingEntries: KaisyaAccountingEntry.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly company: $SingleLinkAccessor<KaisyaPasskeySession>;
     readonly documents: KaisyaDocumentRecord.ObjectSet;
     readonly employees: KaisyaEmployee.ObjectSet;
-    readonly protectingSession: $SingleLinkAccessor<KaisyaPasskeySession>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompanyName'
+     */
+    readonly companyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +86,12 @@ export namespace KaisyaCompanyRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FoundingDate'
+     */
+    readonly foundingDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -78,9 +104,21 @@ export namespace KaisyaCompanyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationNumber'
+     */
+    readonly registrationNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,12 +131,6 @@ export namespace KaisyaCompanyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VersionNumber'
-     */
-    readonly versionNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -129,7 +161,7 @@ export interface KaisyaCompanyRecord extends $ObjectTypeDefinition {
     strictProps: KaisyaCompanyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaCompanyRecord';
-    description: "A versioned company record stored in D1, representing the authoritative state of the company's operational data.";
+    description: 'Top-level company entity representing the Gftd Japan business environment, holding core identity and registration metadata.';
     displayName: '会社記録';
     icon: {
       type: 'blueprint';
@@ -138,21 +170,35 @@ export interface KaisyaCompanyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       accountingEntries: $ObjectMetadata.Link<KaisyaAccountingEntry, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      company: $ObjectMetadata.Link<KaisyaPasskeySession, false>;
       documents: $ObjectMetadata.Link<KaisyaDocumentRecord, true>;
       employees: $ObjectMetadata.Link<KaisyaEmployee, true>;
-      protectingSession: $ObjectMetadata.Link<KaisyaPasskeySession, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompanyName'
+       */
+      companyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +226,12 @@ export interface KaisyaCompanyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FoundingDate'
+       */
+      foundingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,9 +244,21 @@ export interface KaisyaCompanyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationNumber'
+       */
+      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,12 +271,6 @@ export interface KaisyaCompanyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VersionNumber'
-       */
-      versionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.KaisyaCompanyRecord';
     status: 'ACTIVE';

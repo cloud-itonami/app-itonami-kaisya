@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyPasskeyOwner {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,6 +41,12 @@ export namespace verifyPasskeyOwner {
       nullable: false;
       type: 'string';
     };
+    expiresAt: {
+      displayName: 'ExpiresAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -47,16 +59,22 @@ export namespace verifyPasskeyOwner {
       nullable: false;
       type: 'boolean';
     };
-    lastAccessedAt: {
-      displayName: 'LastAccessedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    passkeyHash: {
-      displayName: 'PasskeyHash';
+    passkeyId: {
+      displayName: 'PasskeyId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,9 +92,11 @@ export namespace verifyPasskeyOwner {
   };
 
   /**
-   * Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.
+   * Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -85,13 +105,17 @@ export namespace verifyPasskeyOwner {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isOwnerVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastAccessedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passkeyHash: ActionParam.PrimitiveType<'string'>;
+    readonly passkeyId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace verifyPasskeyOwner {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.
+     * Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyPasskeyOwner.Params,
@@ -116,28 +140,31 @@ export namespace verifyPasskeyOwner {
 }
 
 /**
- * Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.
+ * Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isOwnerVerified
- * @param {ActionParam.PrimitiveType<"timestamp">} lastAccessedAt
- * @param {ActionParam.PrimitiveType<"string">} passkeyHash
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} passkeyId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyPasskeyOwner extends ActionDefinition<verifyPasskeyOwner.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyPasskeyOwner';
-    description: 'Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.';
-    displayName: 'パスキー本人確認';
+    description: 'Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.';
+    displayName: 'パスキー所有者確認';
     modifiedEntities: {
       KaisyaPasskeySession: {
         created: true;

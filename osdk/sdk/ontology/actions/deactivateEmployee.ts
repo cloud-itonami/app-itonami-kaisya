@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateEmployee {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    department: {
+      displayName: 'Department';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,10 +71,16 @@ export namespace deactivateEmployee {
       nullable: true;
       type: 'boolean';
     };
-    roleCategory: {
-      displayName: 'RoleCategory';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +98,14 @@ export namespace deactivateEmployee {
   };
 
   /**
-   * Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.
+   * Deactivate an employee record, revoking attendance tracking and access permissions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly department: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +121,9 @@ export namespace deactivateEmployee {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly roleCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deactivateEmployee {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.
+     * Deactivate an employee record, revoking attendance tracking and access permissions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateEmployee.Params,
@@ -124,13 +148,15 @@ export namespace deactivateEmployee {
 }
 
 /**
- * Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.
+ * Deactivate an employee record, revoking attendance tracking and access permissions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} department
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} employeeName
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -138,15 +164,16 @@ export namespace deactivateEmployee {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} hiredAt
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} roleCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateEmployee extends ActionDefinition<deactivateEmployee.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateEmployee';
-    description: 'Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.';
-    displayName: '従業員退社';
+    description: 'Deactivate an employee record, revoking attendance tracking and access permissions.';
+    displayName: '従業員退职';
     modifiedEntities: {
       KaisyaEmployee: {
         created: true;

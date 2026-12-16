@@ -17,15 +17,17 @@ import type {
 
 export namespace KaisyaAttendanceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'employeeId'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'punchTimestamp'
+    | 'ontologyVerificationState'
+    | 'punchTime'
     | 'punchType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +36,12 @@ export namespace KaisyaAttendanceRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +54,6 @@ export namespace KaisyaAttendanceRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmployeeId'
-     */
-    readonly employeeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +81,27 @@ export namespace KaisyaAttendanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PunchTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly punchTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PunchTime'
+     */
+    readonly punchTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PunchType'
      */
     readonly punchType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface KaisyaAttendanceRecord extends $ObjectTypeDefinition {
     strictProps: KaisyaAttendanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaAttendanceRecord';
-    description: 'An attendance punch record (打刻) for an employee within the company.';
+    description: 'Time-stamped attendance punch (打刻) for an employee, used for payroll and labor compliance.';
     displayName: '勤怠打刻';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface KaisyaAttendanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       employee: $ObjectMetadata.Link<KaisyaEmployee, false>;
@@ -151,6 +165,12 @@ export interface KaisyaAttendanceRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +183,6 @@ export interface KaisyaAttendanceRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmployeeId'
-       */
-      employeeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +210,27 @@ export interface KaisyaAttendanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PunchTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      punchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PunchTime'
+       */
+      punchTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PunchType'
        */
       punchType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

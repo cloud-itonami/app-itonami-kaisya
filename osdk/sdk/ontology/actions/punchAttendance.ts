@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace punchAttendance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace punchAttendance {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    employeeId: {
-      displayName: 'EmployeeId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -50,11 +50,17 @@ export namespace punchAttendance {
     isVerified: {
       displayName: 'IsVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    punchTimestamp: {
-      displayName: 'PunchTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    punchTime: {
+      displayName: 'PunchTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -63,6 +69,12 @@ export namespace punchAttendance {
       displayName: 'PunchType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +92,14 @@ export namespace punchAttendance {
   };
 
   /**
-   * Record a clock-in or clock-out attendance punch for an employee, with optional management verification.
+   * Record a clock-in or clock-out attendance punch for an employee.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly employeeId: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +107,15 @@ export namespace punchAttendance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly punchTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly punchTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly punchType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace punchAttendance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a clock-in or clock-out attendance punch for an employee, with optional management verification.
+     * Record a clock-in or clock-out attendance punch for an employee.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: punchAttendance.Params,
@@ -124,28 +140,30 @@ export namespace punchAttendance {
 }
 
 /**
- * Record a clock-in or clock-out attendance punch for an employee, with optional management verification.
+ * Record a clock-in or clock-out attendance punch for an employee.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} employeeId
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} punchTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} punchTime
  * @param {ActionParam.PrimitiveType<"string">} punchType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface punchAttendance extends ActionDefinition<punchAttendance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'punchAttendance';
-    description: 'Record a clock-in or clock-out attendance punch for an employee, with optional management verification.';
+    description: 'Record a clock-in or clock-out attendance punch for an employee.';
     displayName: '勤怠打刻';
     modifiedEntities: {
       KaisyaAttendanceRecord: {

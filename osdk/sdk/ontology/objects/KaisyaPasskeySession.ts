@@ -17,22 +17,31 @@ import type {
 
 export namespace KaisyaPasskeySession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
     | 'isOwnerVerified'
-    | 'lastAccessedAt'
-    | 'passkeyHash'
+    | 'ontologyVerificationState'
+    | 'passkeyId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly protectedCompanyRecords: KaisyaCompanyRecord.ObjectSet;
+    readonly passkeySessions: KaisyaCompanyRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,6 +69,12 @@ export namespace KaisyaPasskeySession {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -72,15 +87,21 @@ export namespace KaisyaPasskeySession {
     /**
      *   property status: active
      *
-     *   display name: 'LastAccessedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAccessedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PasskeyHash'
+     *   display name: 'PasskeyId'
      */
-    readonly passkeyHash: $PropType['string'] | undefined;
+    readonly passkeyId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface KaisyaPasskeySession extends $ObjectTypeDefinition {
     strictProps: KaisyaPasskeySession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaPasskeySession';
-    description: 'A passkey-authenticated session protecting access to company records; promoted to owner status after admin verification.';
+    description: 'A passkey-authenticated session that gates access to company records; owner promotion requires admin verification.';
     displayName: 'パスキーセッション';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,24 @@ export interface KaisyaPasskeySession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      protectedCompanyRecords: $ObjectMetadata.Link<KaisyaCompanyRecord, true>;
+      passkeySessions: $ObjectMetadata.Link<KaisyaCompanyRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,6 +198,12 @@ export interface KaisyaPasskeySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -183,15 +216,21 @@ export interface KaisyaPasskeySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAccessedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAccessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PasskeyHash'
+       *   display name: 'PasskeyId'
        */
-      passkeyHash: $PropertyDef<'string', 'nullable', 'single'>;
+      passkeyId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

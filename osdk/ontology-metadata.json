@@ -2,8 +2,8 @@
   "actionTypes": {
     "deactivate-employee": {
       "apiName": "deactivate-employee",
-      "description": "Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.",
-      "displayName": "従業員退社",
+      "description": "Deactivate an employee record, revoking attendance tracking and access permissions.",
+      "displayName": "従業員退职",
       "operations": [
         {
           "objectTypeApiName": "KaisyaEmployee",
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "department": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Department",
           "required": true,
           "typeClasses": []
         },
@@ -127,13 +145,22 @@
           "required": false,
           "typeClasses": []
         },
-        "roleCategory": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoleCategory",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,8 +187,8 @@
     },
     "file-company-document": {
       "apiName": "file-company-document",
-      "description": "File a new document in the company's document ledger with category and retention metadata.",
-      "displayName": "文書登録",
+      "description": "File a new company document such as a contract, invoice, or regulatory filing.",
+      "displayName": "文書提出",
       "operations": [
         {
           "objectTypeApiName": "KaisyaDocumentRecord",
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -178,21 +214,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentCategory",
-          "required": true,
-          "typeClasses": []
-        },
         "documentTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "DocumentTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentType",
           "required": true,
           "typeClasses": []
         },
@@ -285,12 +321,30 @@
             }
           }
         },
-        "retentionRequired": {
+        "isArchived": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RetentionRequired",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +372,7 @@
     },
     "punch-attendance": {
       "apiName": "punch-attendance",
-      "description": "Record a clock-in or clock-out attendance punch for an employee, with optional management verification.",
+      "description": "Record a clock-in or clock-out attendance punch for an employee.",
       "displayName": "勤怠打刻",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -342,15 +405,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "employeeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmployeeId",
           "required": true,
           "typeClasses": []
         },
@@ -431,15 +485,24 @@
           },
           "description": "",
           "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "punchTimestamp": {
+        "punchTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PunchTimestamp",
+          "displayName": "PunchTime",
           "required": true,
           "typeClasses": []
         },
@@ -450,6 +513,15 @@
           "description": "",
           "displayName": "PunchType",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +548,7 @@
     },
     "record-accounting-entry": {
       "apiName": "record-accounting-entry",
-      "description": "Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.",
+      "description": "Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.",
       "displayName": "記帳",
       "operations": [
         {
@@ -485,13 +557,13 @@
         }
       ],
       "parameters": {
-        "amount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -503,22 +575,31 @@
           "required": true,
           "typeClasses": []
         },
-        "creditAccount": {
+        "creditAmount": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CreditAccount",
+          "displayName": "CreditAmount",
           "required": true,
           "typeClasses": []
         },
-        "debitAccount": {
+        "debitAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DebitAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "description": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DebitAccount",
-          "required": true,
+          "displayName": "Description",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -545,7 +626,7 @@
           },
           "description": "",
           "displayName": "EntryDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -610,12 +691,21 @@
             }
           }
         },
-        "memo": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Memo",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -643,8 +733,8 @@
     },
     "verify-passkey-owner": {
       "apiName": "verify-passkey-owner",
-      "description": "Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.",
-      "displayName": "パスキー本人確認",
+      "description": "Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.",
+      "displayName": "パスキー所有者確認",
       "operations": [
         {
           "objectTypeApiName": "KaisyaPasskeySession",
@@ -652,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -705,6 +804,15 @@
               }
             }
           }
+        },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -750,22 +858,31 @@
           "required": true,
           "typeClasses": []
         },
-        "lastAccessedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastAccessedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "passkeyHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PasskeyHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passkeyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PasskeyId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +910,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kaisya under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KaisyaAccountingEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,9 +1021,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "companyRecord",
+          "apiName": "company",
           "cardinality": "ONE",
-          "displayName": "companyRecord",
+          "displayName": "company",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-accounting-entry.KaisyaAccountingEntry",
           "objectTypeApiName": "KaisyaCompanyRecord",
@@ -925,7 +1034,7 @@
         "aliases": [],
         "apiName": "KaisyaAccountingEntry",
         "datasources": [],
-        "description": "A single accounting journal entry (仕訳) within the company's bookkeeping ledger.",
+        "description": "A single accounting journal entry (仕訳) recording debit and credit amounts against accounts.",
         "displayName": "会計仕訳",
         "icon": {
           "color": "#2D72D2",
@@ -935,12 +1044,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "amount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Amount",
-            "rid": "ri.KaisyaAccountingEntry.amount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaAccountingEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -959,24 +1068,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "creditAccount": {
+          "creditAmount": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "CreditAccount",
-            "rid": "ri.KaisyaAccountingEntry.creditAccount",
+            "displayName": "CreditAmount",
+            "rid": "ri.KaisyaAccountingEntry.creditAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "debitAccount": {
+          "debitAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DebitAmount",
+            "rid": "ri.KaisyaAccountingEntry.debitAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DebitAccount",
-            "rid": "ri.KaisyaAccountingEntry.debitAccount",
+            "displayName": "Description",
+            "rid": "ri.KaisyaAccountingEntry.description",
             "status": {
               "type": "active"
             },
@@ -1043,12 +1164,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memo": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Memo",
-            "rid": "ri.KaisyaAccountingEntry.memo",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaAccountingEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaAccountingEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1089,7 +1222,7 @@
     "KaisyaAttendanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1111,7 +1244,7 @@
         "aliases": [],
         "apiName": "KaisyaAttendanceRecord",
         "datasources": [],
-        "description": "An attendance punch record (打刻) for an employee within the company.",
+        "description": "Time-stamped attendance punch (打刻) for an employee, used for payroll and labor compliance.",
         "displayName": "勤怠打刻",
         "icon": {
           "color": "#2D72D2",
@@ -1121,6 +1254,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaAttendanceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1139,18 +1284,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KaisyaAttendanceRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "employeeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmployeeId",
-            "rid": "ri.KaisyaAttendanceRecord.employeeId",
             "status": {
               "type": "active"
             },
@@ -1205,12 +1338,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "punchTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaAttendanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "punchTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PunchTimestamp",
-            "rid": "ri.KaisyaAttendanceRecord.punchTimestamp",
+            "displayName": "PunchTime",
+            "rid": "ri.KaisyaAttendanceRecord.punchTime",
             "status": {
               "type": "active"
             },
@@ -1223,6 +1368,18 @@
             },
             "displayName": "PunchType",
             "rid": "ri.KaisyaAttendanceRecord.punchType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaAttendanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1263,7 +1420,7 @@
     "KaisyaCompanyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1272,19 +1429,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "accountingEntries",
-          "cardinality": "MANY",
-          "displayName": "accountingEntries",
-          "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-accounting-entry.KaisyaAccountingEntry",
-          "objectTypeApiName": "KaisyaAccountingEntry",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "employees",
           "cardinality": "MANY",
           "displayName": "employees",
           "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-employee.KaisyaEmployee",
           "objectTypeApiName": "KaisyaEmployee",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "accountingEntries",
+          "cardinality": "MANY",
+          "displayName": "accountingEntries",
+          "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-accounting-entry.KaisyaAccountingEntry",
+          "objectTypeApiName": "KaisyaAccountingEntry",
           "status": "ACTIVE"
         },
         {
@@ -1296,12 +1453,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "protectingSession",
+          "apiName": "company",
           "cardinality": "ONE",
-          "displayName": "protectingSession",
+          "displayName": "company",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KaisyaPasskeySession.passkey-session-protects-company.KaisyaCompanyRecord",
+          "linkTypeRid": "ri.KaisyaPasskeySession.passkey-session-belongs-to-company.KaisyaCompanyRecord",
           "objectTypeApiName": "KaisyaPasskeySession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaisya-company-records-to-repository-anchor.KaisyaCompanyRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaisya-company-records-to-canonical-parent.KaisyaCompanyRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1309,7 +1484,7 @@
         "aliases": [],
         "apiName": "KaisyaCompanyRecord",
         "datasources": [],
-        "description": "A versioned company record stored in D1, representing the authoritative state of the company's operational data.",
+        "description": "Top-level company entity representing the Gftd Japan business environment, holding core identity and registration metadata.",
         "displayName": "会社記録",
         "icon": {
           "color": "#2D72D2",
@@ -1319,6 +1494,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaCompanyRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "companyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompanyName",
+            "rid": "ri.KaisyaCompanyRecord.companyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1367,6 +1566,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "foundingDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FoundingDate",
+            "rid": "ri.KaisyaCompanyRecord.foundingDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1391,12 +1602,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.KaisyaCompanyRecord.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaCompanyRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrationNumber",
+            "rid": "ri.KaisyaCompanyRecord.registrationNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaCompanyRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1426,18 +1661,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "versionNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VersionNumber",
-            "rid": "ri.KaisyaCompanyRecord.versionNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KaisyaCompanyRecord",
@@ -1449,7 +1672,7 @@
     "KaisyaDocumentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1458,9 +1681,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "companyRecord",
+          "apiName": "company",
           "cardinality": "ONE",
-          "displayName": "companyRecord",
+          "displayName": "company",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-document.KaisyaDocumentRecord",
           "objectTypeApiName": "KaisyaCompanyRecord",
@@ -1471,7 +1694,7 @@
         "aliases": [],
         "apiName": "KaisyaDocumentRecord",
         "datasources": [],
-        "description": "A document entry in the company's document ledger, covering contracts, reports, and legal filings.",
+        "description": "A company document filed and stored, such as contracts, invoices, or regulatory filings.",
         "displayName": "文書記録",
         "icon": {
           "color": "#2D72D2",
@@ -1481,6 +1704,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaDocumentRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1493,24 +1728,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentCategory": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentCategory",
-            "rid": "ri.KaisyaDocumentRecord.documentCategory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "documentTitle": {
             "dataType": {
               "type": "string"
             },
             "displayName": "DocumentTitle",
             "rid": "ri.KaisyaDocumentRecord.documentTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentType",
+            "rid": "ri.KaisyaDocumentRecord.documentType",
             "status": {
               "type": "active"
             },
@@ -1577,12 +1812,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retentionRequired": {
+          "isArchived": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RetentionRequired",
-            "rid": "ri.KaisyaDocumentRecord.retentionRequired",
+            "displayName": "IsArchived",
+            "rid": "ri.KaisyaDocumentRecord.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaDocumentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaDocumentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1623,7 +1882,7 @@
     "KaisyaEmployee": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,9 +1891,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "companyRecord",
+          "apiName": "company",
           "cardinality": "ONE",
-          "displayName": "companyRecord",
+          "displayName": "company",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KaisyaCompanyRecord.company-has-employee.KaisyaEmployee",
           "objectTypeApiName": "KaisyaCompanyRecord",
@@ -1653,7 +1912,7 @@
         "aliases": [],
         "apiName": "KaisyaEmployee",
         "datasources": [],
-        "description": "An employee registered in the company's personnel ledger.",
+        "description": "Employee record within the company, used for attendance tracking, payroll ledger, and access control.",
         "displayName": "従業員",
         "icon": {
           "color": "#2D72D2",
@@ -1663,12 +1922,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaEmployee.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.KaisyaEmployee.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "department": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Department",
+            "rid": "ri.KaisyaEmployee.department",
             "status": {
               "type": "active"
             },
@@ -1759,12 +2042,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roleCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoleCategory",
-            "rid": "ri.KaisyaEmployee.roleCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaEmployee.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaEmployee.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1805,7 +2100,7 @@
     "KaisyaPasskeySession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1814,10 +2109,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "protectedCompanyRecords",
+          "apiName": "passkeySessions",
           "cardinality": "MANY",
-          "displayName": "protectedCompanyRecords",
-          "linkTypeRid": "ri.KaisyaPasskeySession.passkey-session-protects-company.KaisyaCompanyRecord",
+          "displayName": "passkeySessions",
+          "linkTypeRid": "ri.KaisyaPasskeySession.passkey-session-belongs-to-company.KaisyaCompanyRecord",
           "objectTypeApiName": "KaisyaCompanyRecord",
           "status": "ACTIVE"
         }
@@ -1826,7 +2121,7 @@
         "aliases": [],
         "apiName": "KaisyaPasskeySession",
         "datasources": [],
-        "description": "A passkey-authenticated session protecting access to company records; promoted to owner status after admin verification.",
+        "description": "A passkey-authenticated session that gates access to company records; owner promotion requires admin verification.",
         "displayName": "パスキーセッション",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2131,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KaisyaPasskeySession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1884,6 +2191,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiresAt",
+            "rid": "ri.KaisyaPasskeySession.expiresAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1908,24 +2227,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAccessedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastAccessedAt",
-            "rid": "ri.KaisyaPasskeySession.lastAccessedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KaisyaPasskeySession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passkeyHash": {
+          "passkeyId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PasskeyHash",
-            "rid": "ri.KaisyaPasskeySession.passkeyHash",
+            "displayName": "PasskeyId",
+            "rid": "ri.KaisyaPasskeySession.passkeyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KaisyaPasskeySession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1962,54 +2293,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaisyaCompanyRecordsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kaisyaCompanyRecordsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaisya-company-records-to-repository-anchor.KaisyaCompanyRecord",
+          "objectTypeApiName": "KaisyaCompanyRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaisyaCompanyRecordsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kaisyaCompanyRecordsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaisya-company-records-to-canonical-parent.KaisyaCompanyRecord",
+          "objectTypeApiName": "KaisyaCompanyRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKaisya",
-    "description": "Ontology for the kaisya company portal covering accounting entries, attendance tracking, employee and asset ledgers, document management, and passkey-protected owner sessions.",
-    "displayName": "Kaisya Company Records Ontology",
+    "description": "Ontology for a company portal that records accounting entries, attendance, employee data, documents, and passkey-authenticated owner sessions for a Gftd Japan company environment.",
+    "displayName": "Kaisya Company Records",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaisya-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
