@@ -17,23 +17,32 @@ import type {
 
 export namespace KaisyaDocumentRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentCategory'
     | 'documentTitle'
+    | 'documentType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filedAt'
     | 'governanceStatus'
-    | 'retentionRequired'
+    | 'isArchived'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly companyRecord: $SingleLinkAccessor<KaisyaCompanyRecord>;
+    readonly company: $SingleLinkAccessor<KaisyaCompanyRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +52,15 @@ export namespace KaisyaDocumentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentCategory'
-     */
-    readonly documentCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DocumentTitle'
      */
     readonly documentTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentType'
+     */
+    readonly documentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace KaisyaDocumentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RetentionRequired'
+     *   display name: 'IsArchived'
      */
-    readonly retentionRequired: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface KaisyaDocumentRecord extends $ObjectTypeDefinition {
     strictProps: KaisyaDocumentRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaDocumentRecord';
-    description: "A document entry in the company's document ledger, covering contracts, reports, and legal filings.";
+    description: 'A company document filed and stored, such as contracts, invoices, or regulatory filings.';
     displayName: '文書記録';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface KaisyaDocumentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      companyRecord: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
+      company: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +187,15 @@ export interface KaisyaDocumentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentCategory'
-       */
-      documentCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DocumentTitle'
        */
       documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentType'
+       */
+      documentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface KaisyaDocumentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetentionRequired'
+       *   display name: 'IsArchived'
        */
-      retentionRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

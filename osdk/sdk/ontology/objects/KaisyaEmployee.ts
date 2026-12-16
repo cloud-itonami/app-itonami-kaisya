@@ -18,7 +18,9 @@ import type {
 
 export namespace KaisyaEmployee {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'department'
     | 'egressPermitted'
     | 'employeeName'
     | 'entityId'
@@ -26,22 +28,35 @@ export namespace KaisyaEmployee {
     | 'governanceStatus'
     | 'hiredAt'
     | 'isActive'
-    | 'roleCategory'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attendanceRecords: KaisyaAttendanceRecord.ObjectSet;
-    readonly companyRecord: $SingleLinkAccessor<KaisyaCompanyRecord>;
+    readonly company: $SingleLinkAccessor<KaisyaCompanyRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Department'
+     */
+    readonly department: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +102,15 @@ export namespace KaisyaEmployee {
     /**
      *   property status: active
      *
-     *   display name: 'RoleCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roleCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface KaisyaEmployee extends $ObjectTypeDefinition {
     strictProps: KaisyaEmployee.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaEmployee';
-    description: "An employee registered in the company's personnel ledger.";
+    description: 'Employee record within the company, used for attendance tracking, payroll ledger, and access control.';
     displayName: '従業員';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface KaisyaEmployee extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attendanceRecords: $ObjectMetadata.Link<KaisyaAttendanceRecord, true>;
-      companyRecord: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
+      company: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,21 @@ export interface KaisyaEmployee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Department'
+       */
+      department: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +238,15 @@ export interface KaisyaEmployee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoleCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      roleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

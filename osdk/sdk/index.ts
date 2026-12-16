@@ -11,12 +11,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   KaisyaAccountingEntry,
   KaisyaAttendanceRecord,
   KaisyaCompanyRecord,
   KaisyaDocumentRecord,
   KaisyaEmployee,
   KaisyaPasskeySession,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

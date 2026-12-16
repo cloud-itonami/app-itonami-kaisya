@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAccountingEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,16 +23,22 @@ export namespace recordAccountingEntry {
       nullable: false;
       type: 'timestamp';
     };
-    creditAccount: {
-      displayName: 'CreditAccount';
+    creditAmount: {
+      displayName: 'CreditAmount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
-    debitAccount: {
-      displayName: 'DebitAccount';
+    debitAmount: {
+      displayName: 'DebitAmount';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    description: {
+      displayName: 'Description';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -50,7 +56,7 @@ export namespace recordAccountingEntry {
     entryDate: {
       displayName: 'EntryDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     executionMode: {
@@ -65,8 +71,14 @@ export namespace recordAccountingEntry {
       nullable: false;
       type: 'string';
     };
-    memo: {
-      displayName: 'Memo';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace recordAccountingEntry {
   };
 
   /**
-   * Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.
+   * Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.
    */
   export interface Params {
-    readonly amount: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly creditAccount: ActionParam.PrimitiveType<'string'>;
+    readonly creditAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly debitAccount: ActionParam.PrimitiveType<'string'>;
+    readonly debitAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly description?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entryDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memo?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace recordAccountingEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.
+     * Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAccountingEntry.Params,
@@ -132,29 +148,31 @@ export namespace recordAccountingEntry {
 }
 
 /**
- * Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.
+ * Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} creditAccount
- * @param {ActionParam.PrimitiveType<"string">} debitAccount
+ * @param {ActionParam.PrimitiveType<"double">} creditAmount
+ * @param {ActionParam.PrimitiveType<"double">} debitAmount
+ * @param {ActionParam.PrimitiveType<"string">} [description]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [entryDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} entryDate
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [memo]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAccountingEntry extends ActionDefinition<recordAccountingEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAccountingEntry';
-    description: "Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.";
+    description: 'Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.';
     displayName: '記帳';
     modifiedEntities: {
       KaisyaAccountingEntry: {

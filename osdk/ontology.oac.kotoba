@@ -6,62 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kaisya")
   (:iri-base "https://itonami.cloud/ns/kaisya-company-records#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kaisya-company-records/KaisyaCompanyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/versionNumber :kaisya-company-records/lastModifiedAt :kaisya-company-records/isActive])
-    (:invariant "Every write to a KaisyaCompanyRecord must increment versionNumber; a save with a stale versionNumber must be rejected.")
-    (:meaning "Invariant guard for optimistic concurrency on D1 saves"))
-
-  (class :kaisya-company-records/KaisyaAccountingEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
-    (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/debitAccount :kaisya-company-records/creditAccount :kaisya-company-records/amount :kaisya-company-records/entryDate :kaisya-company-records/memo])
-    (:invariant "No mutation action on KaisyaCompanyRecord or its children may execute unless the requesting KaisyaPasskeySession has isOwnerVerified set to")
-    (:meaning "Access control invariant for passkey-protected company records"))
-
-  (class :kaisya-company-records/KaisyaAttendanceRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
-    (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/employeeId :kaisya-company-records/punchType :kaisya-company-records/punchTimestamp :kaisya-company-records/isVerified])
-    (:invariant "A KaisyaAttendanceRecord with punchType 'clock-out' must reference an employee who has a preceding 'clock-in' record on the same calendar da")
-    (:meaning "Data integrity invariant for attendance punches"))
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/companyName :kaisya-company-records/registrationNumber :kaisya-company-records/foundingDate :kaisya-company-records/isActive])
+    (:invariant "A company record must have a valid registration number and cannot be deleted once accounting entries exist.")
+    (:meaning "governed-entity"))
 
   (class :kaisya-company-records/KaisyaEmployee
     (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/employeeName :kaisya-company-records/roleCategory :kaisya-company-records/hiredAt :kaisya-company-records/isActive])
-    (:invariant "A KaisyaDocumentRecord with retentionRequired set to true must not be deleted or archived before its statutory retention period expires.")
-    (:meaning "Statutory compliance invariant for document records"))
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/employeeName :kaisya-company-records/department :kaisya-company-records/hiredAt :kaisya-company-records/isActive])
+    (:invariant "Company records are read-only until at least one passkey session has isOwnerVerified set to true.")
+    (:meaning "access-gate"))
 
-  (class :kaisya-company-records/KaisyaPasskeySession
+  (class :kaisya-company-records/KaisyaAccountingEntry
     (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/passkeyHash :kaisya-company-records/isOwnerVerified :kaisya-company-records/lastAccessedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A passkey-authenticated session protecting access to company records; promoted to owner status after admin verification."))
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/entryDate :kaisya-company-records/debitAmount :kaisya-company-records/creditAmount :kaisya-company-records/description])
+    (:invariant "Debit and credit amounts must balance (debitAmount equals creditAmount) for every entry.")
+    (:meaning "financial-ledger"))
+
+  (class :kaisya-company-records/KaisyaAttendanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kaisya-company-records/entityId)
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/punchTime :kaisya-company-records/punchType :kaisya-company-records/isVerified])
+    (:invariant "Attendance punches must be timestamped within the employee's active employment period.")
+    (:meaning "labor-tracking"))
 
   (class :kaisya-company-records/KaisyaDocumentRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kaisya-company-records/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaisya-company-records/entityId)
-    (:required [:kaisya-company-records/entityId :kaisya-company-records/documentTitle :kaisya-company-records/documentCategory :kaisya-company-records/filedAt :kaisya-company-records/retentionRequired])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A document entry in the company's document ledger, covering contracts, reports, and legal filings."))
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/documentTitle :kaisya-company-records/filedAt :kaisya-company-records/documentType :kaisya-company-records/isArchived])
+    (:invariant "Archived documents cannot be modified; only new documents may be filed after archival.")
+    (:meaning "document-archive"))
 
-  (relation :kaisya-company-records/companyHasAccountingEntry
-    (:from :kaisya-company-records/KaisyaCompanyRecord)
-    (:to :kaisya-company-records/KaisyaAccountingEntry)
-    (:foreign-key :kaisya-company-records/entityId))
+  (class :kaisya-company-records/KaisyaPasskeySession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kaisya-company-records/entityId)
+    (:required [:kaisya-company-records/entityId :kaisya-company-records/passkeyId :kaisya-company-records/isOwnerVerified :kaisya-company-records/expiresAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A passkey-authenticated session that gates access to company records; owner promotion requires admin verification."))
 
   (relation :kaisya-company-records/companyHasEmployee
     (:from :kaisya-company-records/KaisyaCompanyRecord)
@@ -73,44 +76,61 @@
     (:to :kaisya-company-records/KaisyaAttendanceRecord)
     (:foreign-key :kaisya-company-records/entityId))
 
+  (relation :kaisya-company-records/companyHasAccountingEntry
+    (:from :kaisya-company-records/KaisyaCompanyRecord)
+    (:to :kaisya-company-records/KaisyaAccountingEntry)
+    (:foreign-key :kaisya-company-records/entityId))
+
   (relation :kaisya-company-records/companyHasDocument
     (:from :kaisya-company-records/KaisyaCompanyRecord)
     (:to :kaisya-company-records/KaisyaDocumentRecord)
     (:foreign-key :kaisya-company-records/entityId))
 
-  (relation :kaisya-company-records/passkeySessionProtectsCompany
+  (relation :kaisya-company-records/passkeySessionBelongsToCompany
     (:from :kaisya-company-records/KaisyaPasskeySession)
     (:to :kaisya-company-records/KaisyaCompanyRecord)
     (:foreign-key :kaisya-company-records/entityId))
+
+  (cross-relation :kaisya-company-records/kaisyaCompanyRecordsToRepositoryAnchor
+    (:from :kaisya-company-records/KaisyaCompanyRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kaisya-company-records/repositoryAnchorId))
+
+  (cross-relation :kaisya-company-records/kaisyaCompanyRecordsToCanonicalParent
+    (:from :kaisya-company-records/KaisyaCompanyRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kaisya-company-records/canonicalTargetId))
 
   (action :kaisya-company-records/record-accounting-entry
     (:target :kaisya-company-records/KaisyaAccountingEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number."))
+    (:meaning "Create a new accounting journal entry (仕訳) with debit and credit amounts for the company."))
 
   (action :kaisya-company-records/punch-attendance
     (:target :kaisya-company-records/KaisyaAttendanceRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a clock-in or clock-out attendance punch for an employee, with optional management verification."))
-
-  (action :kaisya-company-records/verify-passkey-owner
-    (:target :kaisya-company-records/KaisyaPasskeySession)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records."))
+    (:meaning "Record a clock-in or clock-out attendance punch for an employee."))
 
   (action :kaisya-company-records/file-company-document
     (:target :kaisya-company-records/KaisyaDocumentRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "File a new document in the company's document ledger with category and retention metadata."))
+    (:meaning "File a new company document such as a contract, invoice, or regulatory filing."))
+
+  (action :kaisya-company-records/verify-passkey-owner
+    (:target :kaisya-company-records/KaisyaPasskeySession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records."))
 
   (action :kaisya-company-records/deactivate-employee
     (:target :kaisya-company-records/KaisyaEmployee)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an employee as inactive, halting further attendance punches and removing them from active ledgers."))
+    (:meaning "Deactivate an employee record, revoking attendance tracking and access permissions."))
 
 )

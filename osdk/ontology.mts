@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kaisya under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,66 +128,23 @@ export const objKaisyaCompanyRecord = defineObject({
   apiName: "KaisyaCompanyRecord",
   displayName: "会社記録",
   pluralDisplayName: "会社記録s",
-  description: "A versioned company record stored in D1, representing the authoritative state of the company's operational data.",
+  description: "Top-level company entity representing the Gftd Japan business environment, holding core identity and registration metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    versionNumber: int(),
-    lastModifiedAt: ts(),
+    companyName: str(),
+    registrationNumber: str(),
+    foundingDate: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKaisyaAccountingEntry = defineObject({
-  apiName: "KaisyaAccountingEntry",
-  displayName: "会計仕訳",
-  pluralDisplayName: "会計仕訳s",
-  description: "A single accounting journal entry (仕訳) within the company's bookkeeping ledger.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    debitAccount: str(),
-    creditAccount: str(),
-    amount: dbl(),
-    entryDate: ts(),
-    memo: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKaisyaAttendanceRecord = defineObject({
-  apiName: "KaisyaAttendanceRecord",
-  displayName: "勤怠打刻",
-  pluralDisplayName: "勤怠打刻s",
-  description: "An attendance punch record (打刻) for an employee within the company.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    employeeId: str(),
-    punchType: str(),
-    punchTimestamp: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,42 +154,74 @@ export const objKaisyaEmployee = defineObject({
   apiName: "KaisyaEmployee",
   displayName: "従業員",
   pluralDisplayName: "従業員s",
-  description: "An employee registered in the company's personnel ledger.",
+  description: "Employee record within the company, used for attendance tracking, payroll ledger, and access control.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     employeeName: str(),
-    roleCategory: str(),
+    department: str(),
     hiredAt: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKaisyaPasskeySession = defineObject({
-  apiName: "KaisyaPasskeySession",
-  displayName: "パスキーセッション",
-  pluralDisplayName: "パスキーセッションs",
-  description: "A passkey-authenticated session protecting access to company records; promoted to owner status after admin verification.",
+export const objKaisyaAccountingEntry = defineObject({
+  apiName: "KaisyaAccountingEntry",
+  displayName: "会計仕訳",
+  pluralDisplayName: "会計仕訳s",
+  description: "A single accounting journal entry (仕訳) recording debit and credit amounts against accounts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    passkeyHash: str(),
-    isOwnerVerified: bool(),
-    lastAccessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entryDate: ts(),
+    debitAmount: dbl(),
+    creditAmount: dbl(),
+    description: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKaisyaAttendanceRecord = defineObject({
+  apiName: "KaisyaAttendanceRecord",
+  displayName: "勤怠打刻",
+  pluralDisplayName: "勤怠打刻s",
+  description: "Time-stamped attendance punch (打刻) for an employee, used for payroll and labor compliance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    punchTime: ts(),
+    punchType: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -198,46 +231,51 @@ export const objKaisyaDocumentRecord = defineObject({
   apiName: "KaisyaDocumentRecord",
   displayName: "文書記録",
   pluralDisplayName: "文書記録s",
-  description: "A document entry in the company's document ledger, covering contracts, reports, and legal filings.",
+  description: "A company document filed and stored, such as contracts, invoices, or regulatory filings.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     documentTitle: str(),
-    documentCategory: str(),
     filedAt: ts(),
-    retentionRequired: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    documentType: str(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCompanyHasAccountingEntry = defineLink({
-  apiName: "companyHasAccountingEntry",
-  one: {
-    object: objKaisyaCompanyRecord,
-    metadata: {
-      apiName: "accountingEntries",
-      displayName: "accountingEntries",
-      pluralDisplayName: "accountingEntries",
-      visibility: "NORMAL",
-    },
+export const objKaisyaPasskeySession = defineObject({
+  apiName: "KaisyaPasskeySession",
+  displayName: "パスキーセッション",
+  pluralDisplayName: "パスキーセッションs",
+  description: "A passkey-authenticated session that gates access to company records; owner promotion requires admin verification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    passkeyId: str(),
+    isOwnerVerified: bool(),
+    expiresAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objKaisyaAccountingEntry,
-    metadata: {
-      apiName: "companyRecord",
-      displayName: "companyRecord",
-      pluralDisplayName: "companyRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
 export const linkCompanyHasEmployee = defineLink({
@@ -254,9 +292,9 @@ export const linkCompanyHasEmployee = defineLink({
   toMany: {
     object: objKaisyaEmployee,
     metadata: {
-      apiName: "companyRecord",
-      displayName: "companyRecord",
-      pluralDisplayName: "companyRecord",
+      apiName: "company",
+      displayName: "company",
+      pluralDisplayName: "company",
       visibility: "NORMAL",
     },
   },
@@ -286,6 +324,29 @@ export const linkEmployeeHasAttendance = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkCompanyHasAccountingEntry = defineLink({
+  apiName: "companyHasAccountingEntry",
+  one: {
+    object: objKaisyaCompanyRecord,
+    metadata: {
+      apiName: "accountingEntries",
+      displayName: "accountingEntries",
+      pluralDisplayName: "accountingEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKaisyaAccountingEntry,
+    metadata: {
+      apiName: "company",
+      displayName: "company",
+      pluralDisplayName: "company",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkCompanyHasDocument = defineLink({
   apiName: "companyHasDocument",
   one: {
@@ -300,49 +361,95 @@ export const linkCompanyHasDocument = defineLink({
   toMany: {
     object: objKaisyaDocumentRecord,
     metadata: {
-      apiName: "companyRecord",
-      displayName: "companyRecord",
-      pluralDisplayName: "companyRecord",
+      apiName: "company",
+      displayName: "company",
+      pluralDisplayName: "company",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPasskeySessionProtectsCompany = defineLink({
-  apiName: "passkeySessionProtectsCompany",
+export const linkPasskeySessionBelongsToCompany = defineLink({
+  apiName: "passkeySessionBelongsToCompany",
   one: {
     object: objKaisyaPasskeySession,
     metadata: {
-      apiName: "protectedCompanyRecords",
-      displayName: "protectedCompanyRecords",
-      pluralDisplayName: "protectedCompanyRecords",
+      apiName: "passkeySessions",
+      displayName: "passkeySessions",
+      pluralDisplayName: "passkeySessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKaisyaCompanyRecord,
     metadata: {
-      apiName: "protectingSession",
-      displayName: "protectingSession",
-      pluralDisplayName: "protectingSession",
+      apiName: "company",
+      displayName: "company",
+      pluralDisplayName: "company",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kaisyaCompanyRecordsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kaisyaCompanyRecordsGovernedRecords",
+      displayName: "kaisyaCompanyRecordsGovernedRecords",
+      pluralDisplayName: "kaisyaCompanyRecordsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKaisyaCompanyRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kaisyaCompanyRecordsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kaisyaCompanyRecordsDomainItems",
+      displayName: "kaisyaCompanyRecordsDomainItems",
+      pluralDisplayName: "kaisyaCompanyRecordsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKaisyaCompanyRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRecordAccountingEntry = defineCreateObjectAction({
   objectType: objKaisyaAccountingEntry,
   apiName: "record-accounting-entry",
   displayName: "記帳",
-  description: "Create a new accounting journal entry within the company's bookkeeping ledger, incrementing the parent company record's version number.",
+  description: "Create a new accounting journal entry (仕訳) with debit and credit amounts for the company.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    debitAccount: reqStr(),
-    creditAccount: reqStr(),
-    amount: reqDbl(),
+    entryDate: reqTs(),
+    debitAmount: reqDbl(),
+    creditAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -355,32 +462,13 @@ export const actionPunchAttendance = defineCreateObjectAction({
   objectType: objKaisyaAttendanceRecord,
   apiName: "punch-attendance",
   displayName: "勤怠打刻",
-  description: "Record a clock-in or clock-out attendance punch for an employee, with optional management verification.",
+  description: "Record a clock-in or clock-out attendance punch for an employee.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    employeeId: reqStr(),
+    punchTime: reqTs(),
     punchType: reqStr(),
-    punchTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyPasskeyOwner = defineCreateObjectAction({
-  objectType: objKaisyaPasskeySession,
-  apiName: "verify-passkey-owner",
-  displayName: "パスキー本人確認",
-  description: "Admin verifies a registered passkey and promotes the session holder to owner status, granting full access to company records.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    passkeyHash: reqStr(),
-    isOwnerVerified: reqBool(),
-    lastAccessedAt: reqTs(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -392,14 +480,33 @@ export const actionVerifyPasskeyOwner = defineCreateObjectAction({
 export const actionFileCompanyDocument = defineCreateObjectAction({
   objectType: objKaisyaDocumentRecord,
   apiName: "file-company-document",
-  displayName: "文書登録",
-  description: "File a new document in the company's document ledger with category and retention metadata.",
+  displayName: "文書提出",
+  description: "File a new company document such as a contract, invoice, or regulatory filing.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     documentTitle: reqStr(),
-    documentCategory: reqStr(),
     filedAt: reqTs(),
+    documentType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyPasskeyOwner = defineCreateObjectAction({
+  objectType: objKaisyaPasskeySession,
+  apiName: "verify-passkey-owner",
+  displayName: "パスキー所有者確認",
+  description: "Admin verifies a registered passkey and promotes the holder to owner status, granting full access to company records.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    passkeyId: reqStr(),
+    isOwnerVerified: reqBool(),
+    expiresAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -411,13 +518,13 @@ export const actionFileCompanyDocument = defineCreateObjectAction({
 export const actionDeactivateEmployee = defineCreateObjectAction({
   objectType: objKaisyaEmployee,
   apiName: "deactivate-employee",
-  displayName: "従業員退社",
-  description: "Mark an employee as inactive, halting further attendance punches and removing them from active ledgers.",
+  displayName: "従業員退职",
+  description: "Deactivate an employee record, revoking attendance tracking and access permissions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     employeeName: reqStr(),
-    roleCategory: reqStr(),
+    department: reqStr(),
     hiredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

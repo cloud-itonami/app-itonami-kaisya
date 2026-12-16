@@ -17,30 +17,32 @@ import type {
 
 export namespace KaisyaAccountingEntry {
   export type PropertyKeys =
-    | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditAccount'
-    | 'debitAccount'
+    | 'creditAmount'
+    | 'debitAmount'
+    | 'description'
     | 'egressPermitted'
     | 'entityId'
     | 'entryDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memo'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly companyRecord: $SingleLinkAccessor<KaisyaCompanyRecord>;
+    readonly company: $SingleLinkAccessor<KaisyaCompanyRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +52,21 @@ export namespace KaisyaAccountingEntry {
     /**
      *   property status: active
      *
-     *   display name: 'CreditAccount'
+     *   display name: 'CreditAmount'
      */
-    readonly creditAccount: $PropType['string'] | undefined;
+    readonly creditAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DebitAccount'
+     *   display name: 'DebitAmount'
      */
-    readonly debitAccount: $PropType['string'] | undefined;
+    readonly debitAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Description'
+     */
+    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +100,15 @@ export namespace KaisyaAccountingEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Memo'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memo: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KaisyaAccountingEntry extends $ObjectTypeDefinition {
     strictProps: KaisyaAccountingEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KaisyaAccountingEntry';
-    description: "A single accounting journal entry (仕訳) within the company's bookkeeping ledger.";
+    description: 'A single accounting journal entry (仕訳) recording debit and credit amounts against accounts.';
     displayName: '会計仕訳';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface KaisyaAccountingEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      companyRecord: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
+      company: $ObjectMetadata.Link<KaisyaCompanyRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface KaisyaAccountingEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +187,21 @@ export interface KaisyaAccountingEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreditAccount'
+       *   display name: 'CreditAmount'
        */
-      creditAccount: $PropertyDef<'string', 'nullable', 'single'>;
+      creditAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DebitAccount'
+       *   display name: 'DebitAmount'
        */
-      debitAccount: $PropertyDef<'string', 'nullable', 'single'>;
+      debitAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Description'
+       */
+      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +235,15 @@ export interface KaisyaAccountingEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Memo'
+       *   display name: 'OntologyVerificationState'
        */
-      memo: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
